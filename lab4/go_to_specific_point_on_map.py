@@ -48,23 +48,24 @@ class GoToPose(Node):
         #       uncomment to suit your need.
 
         ## Access the current pose
-        #current_pose = feedback_msg.feedback.current_pose
-        #position = current_pose.pose.position
-        #orientation = current_pose.pose.orientation
+        current_pose = feedback_msg.feedback.current_pose
+        position = current_pose.pose.position
+        orientation = current_pose.pose.orientation
 
         ## Access other feedback fields
-        #navigation_time = feedback_msg.feedback.navigation_time
-        #distance_remaining = feedback_msg.feedback.distance_remaining
+        navigation_time = feedback_msg.feedback.navigation_time
+        distance_remaining = feedback_msg.feedback.distance_remaining
 
         ## Print or process the feedback data
-        #self.get_logger().info(f'Current Pose: [x: {position.x}, y: {position.y}, z: {position.z}]')
-        #self.get_logger().info(f'Distance Remaining: {distance_remaining}')
+        self.get_logger().info(f'Current Pose: [x: {position.x}, y: {position.y}, z: {position.z}]')
+        self.get_logger().info(f'Distance Remaining: {distance_remaining}')
 
 def main(args=None):
     rclpy.init(args=args)
 
     go_to_pose = GoToPose()
-    go_to_pose.send_goal(5.55, 1.0, 0.0)  # example coordinates
+    # go_to_pose.send_goal(5.55, 1.0, 0.0)  # example coordinates
+    go_to_pose.send_goal(5.75, -0.564, 0.0)
     rclpy.spin(go_to_pose)
 
 if __name__ == '__main__':
